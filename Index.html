@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arz Bike Store</title>
+
+<style>
+
+body {
+    background-image: url('assets/image/otomotifbc.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+@font-face {
+    font-family: 'Carterone';
+    src: url('assets/font/CarterOne-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'Fasterone';
+    src: url('assets/font/FasterOne-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'Fruktur';
+    src: url('assets/font/Fruktur-Italic.ttf');
+}
+
+@font-face {
+    font-family: 'IBMPlexSerif';
+    src: url('assets/font/IBMPlexSerif-ExtraLightItalic.ttf');
+}
+
+  @font-face {
+    font-family: 'Storyscript';
+    src: url('assets/font/StoryScript-Regular.ttf');
+  }
+
+/* JUDUL */
+
+.judul {
+    color: #ffd400;
+    font-size: 36px;
+    font-weight: bold;
+    font-family: 'Fruktur', sans-serif;
+    text-align: left;
+    margin-left: 2vh;
+    padding-top: 6vh;
+    text-shadow:
+        2px 1px 0 #000000,
+        2px 1px 5px #ffd400;
+    margin-bottom: -1vh;
+
+    animation: slideUp 0.8s ease both;
+}
+
+/* SLOGAN */
+
+.slogan {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Carterone', serif;
+    text-align: left;
+    margin-left: 2vh;
+    text-shadow:
+        2px 1px 0 #000000,
+        2px 1px 3px #ffffff;
+
+    animation: slideUp 0.8s ease 0.2s both;
+}
+
+/* DESKRIPSI */
+
+.deskripsi {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    margin-left: 1vh;
+    font-family: 'IBMPlexSerif', serif;
+    line-height: 1.6;
+}
+
+/* ANIMASI SETIAP HURUF */
+
+.deskripsi span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+
+    animation: letterUp 1s
+    cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+/* BUTTON */
+
+.btn {
+    background: linear-gradient(
+        to right bottom,
+        #ffd400,
+        #ff9b00
+    );
+
+    border: 2px solid #000000;
+    box-shadow: 0px 0px 5px #ffd400;
+    width: 140px;
+    height: 40px;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: bold;
+    margin-left: 2vh;
+    margin-bottom: 20vh;
+    font-family: 'Storyscript', script;
+    text-shadow: 
+    1.5px 1.5px 0 black,
+    2px 2px 5px lab(0% 0 0);
+
+    animation: slideUp 0.3s ease 0.5s both;
+    transition: 0.2s ease;
+}
+
+/* HOVER BUTTON */
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #ffd400;
+}
+
+/* ANIMASI SLIDE UP */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ANIMASI HURUF */
+
+@keyframes letterUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div>
+
+    <h1 class="judul">
+        Arz Bike Store
+    </h1>
+
+    <h2 class="slogan">
+        Ride Beyond Limits
+    </h2>
+
+    <p class="deskripsi" style="margin-bottom: -1.2vh;">Jelajahi dan temukan berbagai
+    </p>
+
+  <p class="deskripsi" style="margin-bottom: 6vh;">aksesoris, sparepart, perlengkapan, dan stiker menarik di website ini!</p>
+
+    <a href="beranda/index.html">
+        <button class="btn" type="button">
+            Jelajahi Website
+        </button>
+    </a>
+
+    <footer>
+        <p style="
+            color:#8f7700;
+            text-align:center;
+            font-family:none;
+            font-size:12px;
+        ">
+            @Arz Bike Store 2026
+        </p>
+    </footer>
+
+</div>
+
+<script>
+
+/* ANIMASI HURUF OTOMATIS */
+
+document.querySelectorAll('.deskripsi').forEach(el => {
+
+    const text = el.textContent;
+    el.textContent = '';
+
+    [...text].forEach((char, index) => {
+
+        const span = document.createElement('span');
+
+        span.textContent = char === ' '
+            ? '\u00A0'
+            : char;
+
+        span.style.animationDelay =
+            `${index * 0.015}s`;
+
+        el.appendChild(span);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
