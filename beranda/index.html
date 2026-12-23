@@ -9,14 +9,24 @@
 
   <style>
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
     body {
       background-image: url('../assets/image/arzbikebc.jpg');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
       background-repeat: no-repeat;
-      overflow-x: hidden;
-      margin: 0;
       touch-action: pan-y;
     }
 
@@ -32,6 +42,7 @@
       height: 5vh;
       display: flex;
       align-items: center;
+      padding: 0 15px;
     }
 
     .judul {
