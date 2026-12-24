@@ -52,60 +52,58 @@
 
     /* HEADER */
     header {
-      background: #000000;
-      border-bottom: 2px solid #ffd400;
-      width: 100%;
-      height: 8vh;
-      min-height: 55px;
+    background: #000000;
+    border-bottom: 2px solid #ffd400;
+    width: 100%;
+    height: 8vh;
+    min-height: 55px;
 
-      display: flex;
-      align-items: center;
-      padding: 4px;
+    display: flex;
+    align-items: center;
+    padding: 4px;
 
-      animation: headerSlide 0.9s ease-out both;
-    }
+    animation: headerSlide 0.9s ease-out both;
+}
 
-    /* ANIMASI HEADER DARI KIRI */
-    @keyframes headerSlide {
-      from {
+@keyframes headerSlide {
+    from {
         opacity: 0;
         transform: translateX(-100%);
-      }
+    }
 
-      to {
+    to {
         opacity: 1;
         transform: translateX(0);
-      }
     }
+      }
 
     /* JUDUL */
     .judul {
-      color: #ffd400;
-      font-size: 30px;
-      font-family: 'Fruktur', serif;
-      font-weight: bold;
+    color: #ffd400;
+    font-size: 30px;
+    font-family: 'Fruktur', serif;
+    font-weight: bold;
 
-      text-shadow:
+    text-shadow:
         2px 1px 0 black,
         2px 1px 5px #ffd400;
 
-      margin: 0;
+    margin: 0;
 
-      animation: titleSlide 1.2s ease-out both;
-    }
+    animation: titleSlide 1.2s ease-out both;
+}
 
-    /* ANIMASI TEKS */
-    @keyframes titleSlide {
-      from {
+@keyframes titleSlide {
+    from {
         opacity: 0;
         transform: translateY(40px);
-      }
+    }
 
-      to {
+    to {
         opacity: 1;
         transform: translateY(0);
-      }
     }
+}
 
     /* AKSESIBILITAS */
     @media (prefers-reduced-motion: reduce) {
