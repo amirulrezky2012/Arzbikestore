@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -21,6 +20,7 @@
       overflow-x: hidden;
     }
 
+    /* BACKGROUND */
     body {
       background-image: url('../assets/image/arzbikebc.jpg');
       background-size: cover;
@@ -28,32 +28,94 @@
       background-attachment: fixed;
       background-repeat: no-repeat;
       touch-action: pan-y;
+
+      opacity: 0;
+      animation: pageFadeIn 0.8s ease forwards;
     }
 
+    /* FONT */
     @font-face {
       font-family: 'Fruktur';
       src: url('../assets/font/Fruktur-Italic.ttf') format('truetype');
     }
 
+    /* ANIMASI HALAMAN MASUK */
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* HEADER */
     header {
       background: #000000;
       border-bottom: 2px solid #ffd400;
       width: 100%;
       height: 8vh;
+      min-height: 55px;
+
       display: flex;
       align-items: center;
       padding: 4px;
+
+      animation: headerSlide 0.9s ease-out both;
     }
 
+    /* ANIMASI HEADER DARI KIRI */
+    @keyframes headerSlide {
+      from {
+        opacity: 0;
+        transform: translateX(-100%);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* JUDUL */
     .judul {
       color: #ffd400;
       font-size: 30px;
       font-family: 'Fruktur', serif;
       font-weight: bold;
-      text-shadow: 
-      2px 1px 0 black,
-      2px 1px 5px #ffd400;
+
+      text-shadow:
+        2px 1px 0 black,
+        2px 1px 5px #ffd400;
+
       margin: 0;
+
+      animation: titleSlide 1.2s ease-out both;
+    }
+
+    /* ANIMASI TEKS */
+    @keyframes titleSlide {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* AKSESIBILITAS */
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      header,
+      .judul {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
     }
 
   </style>
