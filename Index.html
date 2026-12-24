@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,11 +7,33 @@
 
 <style>
 
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
 body {
     background-image: url('assets/image/otomotifbc.jpg');
     background-size: cover;
+    background-position: center;
     background-attachment: fixed;
-    overflow-x: hidden;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* TRANSISI KELUAR */
+
+body.fade-out {
+    opacity: 0;
+    pointer-events: none;
 }
 
 @font-face {
@@ -35,10 +56,10 @@ body {
     src: url('assets/font/IBMPlexSerif-ExtraLightItalic.ttf');
 }
 
-  @font-face {
+@font-face {
     font-family: 'Storyscript';
     src: url('assets/font/StoryScript-Regular.ttf');
-  }
+}
 
 /* JUDUL */
 
@@ -116,9 +137,9 @@ body {
     margin-left: 2vh;
     margin-bottom: 20vh;
     font-family: 'Storyscript', script;
-    text-shadow: 
-    1.5px 1.5px 0 black,
-    2px 2px 5px lab(0% 0 0);
+    text-shadow:
+        1.5px 1.5px 0 black,
+        2px 2px 5px #000000;
 
     animation: slideUp 0.3s ease 0.5s both;
     transition: 0.2s ease;
@@ -159,6 +180,23 @@ body {
     }
 }
 
+/* AKSESIBILITAS */
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
+
+    .judul,
+    .slogan,
+    .btn,
+    .deskripsi span {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
 </style>
 </head>
 
@@ -174,16 +212,17 @@ body {
         Ride Beyond Limits
     </h2>
 
-    <p class="deskripsi" style="margin-bottom: -1.2vh;">Jelajahi dan temukan berbagai
+    <p class="deskripsi" style="margin-bottom: -1.2vh;">
+        Jelajahi dan temukan berbagai
     </p>
 
-  <p class="deskripsi" style="margin-bottom: 6vh;">aksesoris, sparepart, perlengkapan, dan stiker menarik di website ini!</p>
+    <p class="deskripsi" style="margin-bottom: 6vh;">
+        aksesoris, sparepart, perlengkapan, dan stiker menarik di website ini!
+    </p>
 
-    <a href="beranda/index.html">
-        <button class="btn" type="button">
-            Jelajahi Website
-        </button>
-    </a>
+    <button class="btn" type="button" onclick="jelajahi()">
+        Jelajahi Website
+    </button>
 
     <footer>
         <p style="
@@ -223,6 +262,20 @@ document.querySelectorAll('.deskripsi').forEach(el => {
     });
 
 });
+
+/* NAVIGASI DENGAN TRANSISI */
+
+function jelajahi() {
+
+    document.body.classList.add('fade-out');
+
+    setTimeout(() => {
+
+        window.location.href = 'beranda/index.html';
+
+    }, 600);
+
+}
 
 </script>
 
