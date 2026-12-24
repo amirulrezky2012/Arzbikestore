@@ -62,10 +62,10 @@
     align-items: center;
     padding: 4px;
 
-    animation: headerSlide 0.5s ease-out both;
+    animation: slideLeft 0.5s ease forwards;
 }
 
-@keyframes headerSlide {
+@keyframes slideLeft {
     from {
         opacity: 0;
         transform: translateX(-100%);
@@ -90,13 +90,13 @@
 
     margin: 0;
 
-    animation: slideUp 0.5s ease-out both;
+    animation: slideUp 0.5s ease 1.3s both;
     }
 
 @keyframes slideUp {
     from {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateY(30px);
     }
 
     to {
